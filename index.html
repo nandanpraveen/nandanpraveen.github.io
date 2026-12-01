@@ -7,56 +7,11 @@
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030712'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='17' fill='%237dd3fc'%3Enp%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=Cabinet+Grotesk:wght@300;400;500;700&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700&amp;display=swap">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio-nav.js"></script>
 <style>
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-:root{
-  --bg:#030712;
-  --fg:#f1f5f9;
-  --muted:rgba(241,245,249,0.42);
-  --border:rgba(241,245,249,0.07);
-  --border-strong:rgba(241,245,249,0.14);
-  --sky:#7dd3fc;
-  --sky-dim:rgba(125,211,252,0.10);
-  --rose:#fb7185;
-  --amber:#fbbf24;
-  --violet:#a78bfa;
-  --font-display:'Fraunces',serif;
-  --font-body:'Cabinet Grotesk',sans-serif;
-  --font-mono:'DM Mono',monospace;
-}
-html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:16px;line-height:1.7;overflow-x:hidden}
-::-webkit-scrollbar{width:3px}
-::-webkit-scrollbar-track{background:var(--bg)}
-::-webkit-scrollbar-thumb{background:rgba(125,211,252,0.28);border-radius:2px}
-
-/* NAV */
-nav{
-  position:fixed;top:0;left:0;right:0;z-index:200;
-  padding:1.2rem clamp(1.5rem,5vw,4rem);
-  display:flex;justify-content:space-between;align-items:center;
-  transition:background 0.3s,border-color 0.3s;
-}
-nav.scrolled{
-  background:rgba(3,7,18,0.88);
-  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
-  border-bottom:1px solid var(--border);
-}
-.nav-logo{font-family:var(--font-display);font-size:1.3rem;font-style:italic;font-weight:900;color:var(--fg);text-decoration:none;letter-spacing:-0.02em;}
-.nav-logo span{color:var(--sky)}
-.nav-links{display:flex;gap:2rem;list-style:none}
-.nav-links a{font-family:var(--font-mono);font-size:0.67rem;color:var(--muted);text-decoration:none;letter-spacing:0.14em;text-transform:uppercase;transition:color 0.2s;}
-.nav-links a:hover{color:var(--sky)}
-.nav-hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none;}
-.nav-hamburger span{display:block;width:20px;height:1.5px;background:var(--fg);transition:all 0.3s ease;}
-.nav-hamburger.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg)}
-.nav-hamburger.open span:nth-child(2){opacity:0;transform:scaleX(0)}
-.nav-hamburger.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg)}
-.nav-drawer{display:none;position:fixed;inset:0;background:rgba(3,7,18,0.97);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:190;flex-direction:column;align-items:center;justify-content:center;gap:2.5rem;opacity:0;pointer-events:none;transition:opacity 0.3s ease;}
-.nav-drawer.open{opacity:1;pointer-events:all}
-.nav-drawer a{font-family:var(--font-display);font-size:2.5rem;font-weight:900;font-style:italic;color:var(--fg);text-decoration:none;letter-spacing:-0.03em;transition:color 0.2s;}
-.nav-drawer a:hover{color:var(--sky)}
 
 /* HERO */
 #hero{position:relative;width:100%;height:100svh;min-height:600px;overflow:hidden;background:#030712;display:flex;align-items:center;justify-content:center;}
@@ -67,15 +22,11 @@ nav.scrolled{
 .hero-eyebrow{font-family:var(--font-mono);font-size:0.68rem;letter-spacing:0.26em;text-transform:uppercase;color:var(--sky);opacity:0;animation:fadeUp 0.6s ease 0.4s forwards;}
 .hero-name{font-family:var(--font-display);font-size:clamp(4rem,12vw,9.5rem);font-weight:900;line-height:0.9;letter-spacing:-0.04em;opacity:0;animation:fadeUp 0.8s ease 0.6s forwards;}
 .hero-name .first{color:var(--fg)}
-.hero-name .last{font-style:italic;background:linear-gradient(110deg,#bae6fd 0%,var(--sky) 40%,#38bdf8 75%,#0ea5e9 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;}
+
 .hero-tagline{font-family:var(--font-mono);font-size:clamp(0.75rem,1.4vw,0.9rem);color:rgba(125,211,252,0.8);letter-spacing:0.06em;min-height:1.4em;opacity:0;animation:fadeUp 0.7s ease 0.9s forwards;}
 .hero-sub{font-size:clamp(0.95rem,1.7vw,1.1rem);color:var(--muted);max-width:500px;font-weight:300;line-height:1.9;opacity:0;animation:fadeUp 0.7s ease 1.1s forwards;}
 .hero-btns{display:flex;gap:0.9rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fadeUp 0.7s ease 1.3s forwards;}
-.btn{font-family:var(--font-mono);font-size:0.7rem;letter-spacing:0.1em;padding:0.85rem 1.9rem;text-decoration:none;cursor:pointer;transition:all 0.22s ease;display:inline-flex;align-items:center;gap:0.5rem;border:none;position:relative;overflow:hidden;border-radius:2px;}
-.btn-primary{background:var(--sky);color:#030712;font-weight:500;}
-.btn-primary:hover{background:#bae6fd;transform:translateY(-2px);box-shadow:0 12px 32px rgba(125,211,252,0.28)}
-.btn-ghost{background:transparent;color:var(--fg);border:1px solid var(--border-strong);}
-.btn-ghost:hover{border-color:var(--sky);color:var(--sky);transform:translateY(-2px)}
+
 .scroll-hint{position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);z-index:3;display:flex;flex-direction:column;align-items:center;gap:0.5rem;opacity:0;animation:fadeUp 0.6s ease 1.8s forwards;}
 .scroll-hint span{font-family:var(--font-mono);font-size:0.58rem;letter-spacing:0.16em;color:rgba(241,245,249,0.22);text-transform:uppercase;}
 .scroll-mouse{width:20px;height:30px;border:1px solid rgba(241,245,249,0.16);border-radius:10px;display:flex;align-items:flex-start;justify-content:center;padding-top:5px;}
@@ -83,16 +34,10 @@ nav.scrolled{
 @keyframes scrollDot{0%{transform:translateY(0);opacity:1}60%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:0}}
 
 /* LAYOUT */
-.container{max-width:1140px;margin:0 auto;padding:0 clamp(1.5rem,5vw,4rem)}
+
 section{padding:7rem 0}
 .hr{height:1px;background:var(--border);margin:0 clamp(1.5rem,5vw,4rem)}
-.s-eyebrow{font-family:var(--font-mono);font-size:0.64rem;letter-spacing:0.24em;text-transform:uppercase;color:var(--sky);margin-bottom:0.6rem;}
-.s-title{font-family:var(--font-display);font-size:clamp(2.4rem,5vw,4rem);font-weight:700;line-height:1.05;letter-spacing:-0.03em;color:var(--fg);margin-bottom:3.5rem;}
-.s-title .it{font-style:italic}
-.s-title .c-sky{color:var(--sky)}
-.s-title .c-rose{color:var(--rose)}
-.s-title .c-amber{color:var(--amber)}
-.s-title .c-violet{color:var(--violet)}
+
 
 /* ABOUT */
 .about-grid{display:grid;grid-template-columns:1.1fr 0.9fr;gap:6rem;align-items:start}
@@ -125,8 +70,8 @@ section{padding:7rem 0}
 .proj-org{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;margin-bottom:0.6rem;opacity:0.8;}
 .proj-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--fg);margin-bottom:0.5rem;line-height:1.2}
 .proj-desc{font-size:0.87rem;color:var(--muted);line-height:1.72;margin-bottom:1rem;font-weight:300}
-.proj-link{display:inline-flex;align-items:center;gap:0.3rem;font-family:var(--font-mono);font-size:0.63rem;color:var(--sky);text-decoration:none;letter-spacing:0.08em;margin-bottom:0.8rem;transition:color 0.2s;}
-.proj-link:hover{color:var(--fg)}
+.proj-link{display:inline-flex;align-items:center;min-height:2.75rem;padding:.48rem .9rem;border:1px solid rgba(125,211,252,.28);border-radius:2px;font:500 .875rem var(--font-mono);color:var(--sky);text-decoration:none;margin-bottom:.85rem;transition:background .2s,border-color .2s;}
+.proj-link:hover{background:var(--sky-dim);border-color:var(--sky)}
 .tag-row{display:flex;flex-wrap:wrap;gap:0.35rem}
 .tag{font-family:var(--font-mono);font-size:0.6rem;padding:0.16rem 0.48rem;border:1px solid var(--border);color:rgba(241,245,249,0.32);letter-spacing:0.04em;transition:all 0.2s;}
 .tag:hover{border-color:var(--sky);color:var(--sky)}
@@ -165,8 +110,7 @@ section{padding:7rem 0}
 .c-link:hover{border-color:var(--sky);color:var(--sky);background:var(--sky-dim)}
 
 /* FOOTER */
-footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;font-family:var(--font-mono);font-size:0.63rem;color:rgba(241,245,249,0.2);letter-spacing:0.08em;}
-.ft-logo{font-family:var(--font-display);font-style:italic;font-size:1rem;font-weight:900;color:rgba(241,245,249,0.28);letter-spacing:-0.02em}
+
 
 @keyframes fadeUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:translateY(0)}}
 .reveal{opacity:0;transform:translateY(20px);transition:opacity 0.65s ease,transform 0.65s ease}
@@ -175,12 +119,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
 @media(max-width:768px){
   .about-grid{grid-template-columns:1fr;gap:3rem}
   .exp-item{grid-template-columns:1fr;gap:0.8rem}
-  .nav-links{display:none}
-  .nav-hamburger{display:flex}
-  .nav-drawer{display:flex}
   .hero-btns{flex-direction:column;align-items:center}
-  .btn{width:100%;justify-content:center}
-  footer{flex-direction:column;text-align:center}
   .proj-grid{grid-template-columns:1fr}
   .skills-wrap{grid-template-columns:1fr 1fr}
   section{padding:4rem 0}
@@ -196,16 +135,16 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
 <body>
 
 <div class="nav-drawer" id="nav-drawer">
-  <a href="#about" onclick="closeDrawer()">about</a>
-  <a href="#education" onclick="closeDrawer()">education</a>
-  <a href="#projects" onclick="closeDrawer()">projects</a>
-  <a href="#experience" onclick="closeDrawer()">experience</a>
-  <a href="#skills" onclick="closeDrawer()">skills</a>
-  <a href="#resume" onclick="closeDrawer()">resume</a>
-  <a href="#contact" onclick="closeDrawer()">contact</a>
+  <a href="#about">about</a>
+  <a href="#education">education</a>
+  <a href="#projects">projects</a>
+  <a href="#experience">experience</a>
+  <a href="#skills">skills</a>
+  <a href="#resume">resume</a>
+  <a href="#contact">contact</a>
 </div>
 
-<nav id="nav">
+<nav id="nav" aria-label="Portfolio">
   <a href="#hero" class="nav-logo">np<span>.</span></a>
   <ul class="nav-links">
     <li><a href="#about">about</a></li>
@@ -216,7 +155,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
     <li><a href="#resume">resume</a></li>
     <li><a href="#contact">contact</a></li>
   </ul>
-  <button class="nav-hamburger" id="hamburger" aria-label="menu">
+  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="nav-drawer" aria-expanded="false">
     <span></span><span></span><span></span>
   </button>
 </nav>
@@ -306,7 +245,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Personal &middot; 2026</p>
         <h3 class="proj-title">TensorForge &mdash; INT8 Neural Network Accelerator</h3>
         <p class="proj-desc">Built a configurable SystemVerilog systolic array with banked scratchpads and tiled matrix multiplication. The 8 &times; 8 array completed a 32 &times; 32 &times; 32 GEMM in 1,984 simulated cycles versus 32,768 for a serial RTL baseline. Verified quantized Iris inference and synthesized four array sizes with Yosys.</p>
-        <a href="tensorforge/demo/" class="proj-link">explore the RTL demo ↗</a>
+        <a href="tensorforge/demo/" class="proj-link" title="Explore the RTL demo" aria-label="Visit site for TensorForge">Visit site</a>
         <div class="tag-row"><span class="tag">SystemVerilog</span><span class="tag">Computer Architecture</span><span class="tag">INT8 Quantization</span><span class="tag">Yosys</span></div>
       </div>
 
@@ -314,7 +253,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">UGA Motorsports &middot; 2026</p>
         <h3 class="proj-title">LapLab &mdash; FSAE Lap-Time Simulator</h3>
         <p class="proj-desc">Formula SAE simulation workstation that searches racing lines and optimizes speed under vehicle and fuel constraints. Includes telemetry, synchronized ghost-lap comparisons, saved searches, and reproducible exports.</p>
-        <a href="https://laplab.129.80.213.132.sslip.io" target="_blank" rel="noopener" class="proj-link">try LapLab ↗</a>
+        <a href="https://laplab.129.80.213.132.sslip.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for LapLab">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vehicle Dynamics</span><span class="tag">Optimization</span></div>
       </div>
 
@@ -323,7 +262,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Student project &middot; 2026</p>
         <h3 class="proj-title">ArchRide</h3>
         <p class="proj-desc">Campus travel app for UGA students that compares walking with direct bus journeys, helps plan around classes, and maps campus parking with sourced access rules.</p>
-        <a href="https://nandanpraveen.github.io/archride/" target="_blank" rel="noopener" class="proj-link">visit site ↗</a>
+        <a href="archride/" class="proj-link" aria-label="Visit site for ArchRide">Visit site</a>
         <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">MapLibre</span></div>
       </div>
 
@@ -331,6 +270,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">UGA VIPR Lab &middot; 2026&ndash;Present</p>
         <h3 class="proj-title">GTM</h3>
         <p class="proj-desc">Gesture to Macro recognizes five hand gestures through a webcam and maps them to computer macros. Built with PyTorch and MediaPipe at UGA's VIPR lab to explore more accessible computer controls.</p>
+        <a href="projects/gtm/" class="proj-link" aria-label="Visit site for GTM">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">MediaPipe</span><span class="tag">Computer Vision</span></div>
       </div>
 
@@ -338,6 +278,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">UGA VIPR Lab &middot; 2026&ndash;Present</p>
         <h3 class="proj-title">Feline Face Recognition</h3>
         <p class="proj-desc">Image-based ML models that recognize and distinguish individual feline faces. Built and trained on remote Ubuntu Linux systems using PyTorch and TensorFlow.</p>
+        <a href="projects/feline-face/" class="proj-link" aria-label="Visit site for Feline Face Recognition">Visit site</a>
         <div class="tag-row"><span class="tag">PyTorch</span><span class="tag">TensorFlow</span><span class="tag">Jupyter</span><span class="tag">Linux</span></div>
       </div>
 
@@ -352,6 +293,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Linear Algebra &middot; 2026</p>
         <h3 class="proj-title">F1 Racing Line Optimizer</h3>
         <p class="proj-desc">Program that computes the optimal racing line on an F1 track using linear algebra and multidimensional solvers. Models the track as a constrained path optimization problem and solves for the minimum-curvature line that maximizes cornering speed.</p>
+        <a href="projects/racing-line/" class="proj-link" aria-label="Visit site for F1 Racing Line Optimizer">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">Linear Algebra</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Optimization</span></div>
       </div>
 
@@ -359,6 +301,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">UGAHacks XI &middot; Feb 2026</p>
         <h3 class="proj-title">Spellbound</h3>
         <p class="proj-desc">Gamified study sessions with geofencing so users must be physically inside a designated learning zone to activate a focus session.</p>
+        <a href="https://spellboundhacks.github.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Spellbound">Visit site</a>
         <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Geofencing</span><span class="tag">UI/UX</span></div>
       </div>
 
@@ -366,6 +309,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Innovation Academy &middot; 2025&ndash;2026</p>
         <h3 class="proj-title">IA Outreach Website</h3>
         <p class="proj-desc">Full-stack platform for a 150-member outreach org. Handles event signups, Firebase Auth with session timeout, and cloud event data via Firestore.</p>
+        <a href="https://iaoutreach.github.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for IA Outreach Website">Visit site</a>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span><span class="tag">Dart</span></div>
       </div>
 
@@ -373,6 +317,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">DevDogs &middot; 2025&ndash;Present</p>
         <h3 class="proj-title">CS Community Forum</h3>
         <p class="proj-desc">Profile customization and post board features for a developer community platform. Led 7 developers end-to-end with Next.js, MySQL, and Drizzle ORM.</p>
+        <a href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for CS Community Forum">Visit site</a>
         <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">MySQL</span><span class="tag">Drizzle ORM</span></div>
       </div>
 
@@ -380,7 +325,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Personal &middot; 2024</p>
         <h3 class="proj-title">Weather Wisp</h3>
         <p class="proj-desc">Flutter weather app with glassmorphic design inspired by Apple's UI language. Focused on clean REST API integration and fluid animations.</p>
-        <a href="https://weatherwisp.github.io/" target="_blank" rel="noopener" class="proj-link">visit site ↗</a>
+        <a href="https://weatherwisp.github.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Weather Wisp">Visit site</a>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">REST APIs</span><span class="tag">UI/UX</span></div>
       </div>
 
@@ -395,7 +340,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Innovation Academy &middot; 2025</p>
         <h3 class="proj-title">Fraction Dash</h3>
         <p class="proj-desc">Educational Flutter racing game teaching 5th graders fraction addition through in-game currency earned by solving math problems, used to buy speed boosts and time freezes.</p>
-        <a href="https://akarshkudrimoti.github.io/fractiondash/" target="_blank" rel="noopener" class="proj-link">visit site ↗</a>
+        <a href="https://akarshkudrimoti.github.io/fractiondash/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Fraction Dash">Visit site</a>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Animations</span><span class="tag">EdTech</span></div>
       </div>
 
@@ -403,6 +348,7 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
         <p class="proj-org">Innovation Academy &middot; 2024</p>
         <h3 class="proj-title">Flappy Bird AI</h3>
         <p class="proj-desc">Reinforcement learning agent trained with NEAT to master Flappy Bird. Focused on reward function design to reinforce good decisions and penalize bad ones.</p>
+        <a href="projects/neuroevolution/" class="proj-link" aria-label="Visit site for Flappy Bird AI">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">NEAT</span><span class="tag">Pygame</span><span class="tag">RL</span></div>
       </div>
 
@@ -417,6 +363,18 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
     <div class="reveal">
       <p class="s-eyebrow">how i've grown</p>
       <h2 class="s-title"><span class="it c-amber">Experience</span></h2>
+    </div>
+    <div class="exp-item reveal">
+      <div class="exp-meta">
+        <div class="exp-date">2026<br>Present</div>
+        <div class="exp-org">Kappa Theta Pi, UGA Chapter &middot; Athens, GA</div>
+      </div>
+      <div>
+        <h3 class="exp-role">SWE Committee Chair and Brother</h3>
+        <ul class="exp-list">
+          <li>Oversee project managers who lead the chapter's software engineering projects.</li>
+        </ul>
+      </div>
     </div>
     <div class="exp-item reveal">
       <div class="exp-meta">
@@ -615,19 +573,6 @@ footer{padding:2rem clamp(1.5rem,5vw,4rem);border-top:1px solid var(--border);di
     else{ci--;el.textContent=line.slice(0,ci);if(ci===0){del=false;li=(li+1)%lines.length;setTimeout(tick,400);return;}setTimeout(tick,34);}
   }
   setTimeout(tick,1600);
-})();
-(function(){
-  const nav=document.getElementById('nav');
-  function check(){nav.classList.toggle('scrolled',window.scrollY>60);}
-  window.addEventListener('scroll',check,{passive:true});check();
-})();
-function closeDrawer(){
-  document.getElementById('hamburger').classList.remove('open');
-  document.getElementById('nav-drawer').classList.remove('open');
-}
-(function(){
-  const btn=document.getElementById('hamburger'),drawer=document.getElementById('nav-drawer');
-  btn.addEventListener('click',()=>{btn.classList.toggle('open');drawer.classList.toggle('open');});
 })();
 (function(){
   const els=document.querySelectorAll('.reveal');

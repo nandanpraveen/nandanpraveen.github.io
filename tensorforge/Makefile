@@ -31,7 +31,7 @@ $(HARDWARE_NETLIST): $(ACCELERATOR_RTL)
 	$(YOSYS) -Q -T -l $(HARDWARE_DIR)/synthesis.log -p 'read_verilog -sv $(ACCELERATOR_RTL); chparam -set SIZE 8 tf_accelerator; synth -flatten -top tf_accelerator; check -assert; tee -q -o $(HARDWARE_DIR)/cells.json stat -json; write_verilog -noattr $@' > $(HARDWARE_DIR)/synthesis-console.log 2>&1
 
 demo:
-	$(PYTHON) -m http.server 8000 --bind 127.0.0.1 --directory demo
+	$(PYTHON) -m http.server 8000 --bind 127.0.0.1 --directory ..
 
 clean:
 	rm -rf build

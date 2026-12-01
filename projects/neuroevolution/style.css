@@ -1,0 +1,4 @@
+.flight-stats { display: grid; gap: .55rem; font: .875rem/1.5 var(--font-mono); }
+.flight-stats div { display: flex; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border-strong); padding-top: .55rem; }
+.flight-stats dt { color: var(--project-ink); }
+.flight-stats dd { color: var(--sky); white-space: nowrap; }

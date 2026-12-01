@@ -5,21 +5,49 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#030712">
 <title>TensorForge · Nandan Praveen</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030712'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='17' fill='%237dd3fc'%3Enp%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Mono&family=Fraunces:ital,wght@0,700;0,900;1,700;1,900&display=swap">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700&amp;display=swap">
+<link rel="stylesheet" href="../../portfolio.css">
+<link rel="stylesheet" href="../../projects/project.css">
 <link rel="stylesheet" href="style.css">
+<script defer src="../../portfolio-nav.js"></script>
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
 </head>
 <body>
-<nav aria-label="Portfolio"><a class="logo" href="../../" aria-label="Nandan Praveen home">np<span>.</span></a>
-<div><a href="../../#projects">Projects</a><a href="../../#about">About</a><a href="../../#contact">Contact</a></div></nav>
-<main>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="../../#about">about</a>
+  <a href="../../#education">education</a>
+  <a href="../../#projects">projects</a>
+  <a href="../../#experience">experience</a>
+  <a href="../../#skills">skills</a>
+  <a href="../../#resume">resume</a>
+  <a href="../../#contact">contact</a>
+</div>
+
+<nav id="nav" aria-label="Portfolio">
+  <a href="../../" aria-label="Nandan Praveen home" class="nav-logo">np<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="../../#about">about</a></li>
+    <li><a href="../../#education">education</a></li>
+    <li><a href="../../#projects">projects</a></li>
+    <li><a href="../../#experience">experience</a></li>
+    <li><a href="../../#skills">skills</a></li>
+    <li><a href="../../#resume">resume</a></li>
+    <li><a href="../../#contact">contact</a></li>
+  </ul>
+  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="nav-drawer" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<main class="container project-page tensorforge-page">
 <section class="hero" aria-labelledby="title">
 <header>
-<a class="kicker" href="../../#projects">Projects / Computer architecture</a>
-<h1 id="title">Tensor<i>Forge</i></h1>
+<a class="s-eyebrow project-back" href="../../#tensorforge-project">Projects / Computer Architecture</a>
+<h1 class="project-title" id="title">Tensor<span class="last">Forge</span></h1>
 <p class="intro">An INT8 neural network accelerator built in SystemVerilog.</p>
 <p>Step through a real RTL trace. Each active cell multiplies two inputs, adds the product to its running total, and passes the inputs to its neighbors.</p>
 <div class="controls">
@@ -33,14 +61,14 @@
 <div class="grid-scroll" tabindex="0" aria-label="Processing element accumulators"><div id="cells" class="cells"></div></div>
 <output id="cycle" aria-live="polite"></output>
 <div class="matrices">
-<div><h3>Activations A</h3><pre id="matrix-a"></pre></div>
-<div><h3>Weights B</h3><pre id="matrix-b"></pre></div>
-<div><h3>Final output</h3><pre id="matrix-c"></pre></div>
+<div><h3 class="panel-heading">Activations A</h3><pre id="matrix-a"></pre></div>
+<div><h3 class="panel-heading">Weights B</h3><pre id="matrix-b"></pre></div>
+<div><h3 class="panel-heading">Final output</h3><pre id="matrix-c"></pre></div>
 </div>
 </figure>
 </section>
 <section class="spread" aria-labelledby="bench">
-<header><h2 id="bench">Array <i>scaling.</i></h2>
+<header><h2 class="s-title" id="bench">Array <span class="it c-rose">scaling</span></h2>
 <p>Compare the cycles each array takes on the same multiplication. Counts include tile setup, computation and writeback. Host transfers are excluded.</p>
 <label>Workload<select id="workload"></select></label></header>
 <div class="scroll-table" tabindex="0" aria-label="Benchmark results"><table>
@@ -48,18 +76,18 @@
 <tbody id="measurements"></tbody></table></div>
 </section>
 <section class="spread" aria-labelledby="iris">
-<header><h2 id="iris">Iris <i>inference.</i></h2>
+<header><h2 class="s-title" id="iris">Iris <span class="it c-amber">inference</span></h2>
 <p>Inspect a held-out flower sample as it passes through the two-layer classifier. The logits are the three class scores. The highest score determines the prediction.</p>
 <label>Held-out sample<select id="sample"></select></label></header>
 <div class="readout"><output id="classification" aria-live="polite"></output>
 <div class="signals">
-<div><h3>INT8 input</h3><pre id="features"></pre></div>
-<div><h3>Hidden activations</h3><pre id="hidden"></pre></div>
-<div><h3>INT32 logits</h3><pre id="logits"></pre></div></div>
+<div><h3 class="panel-heading">INT8 input</h3><pre id="features"></pre></div>
+<div><h3 class="panel-heading">Hidden activations</h3><pre id="hidden"></pre></div>
+<div><h3 class="panel-heading">INT32 logits</h3><pre id="logits"></pre></div></div>
 <p id="accuracy"></p></div>
 </section>
 <section class="spread" aria-labelledby="lab">
-<header><h2 id="lab">Matrix <i>scratchpad.</i></h2>
+<header><h2 class="s-title" id="lab">Matrix <span class="it c-violet">scratchpad</span></h2>
 <p>Try the integer reference calculation in your browser. Enter one row per line using values from −128 to 127.</p></header>
 <div><div class="editors">
 <label>Activations A<textarea id="custom-a" spellcheck="false">3 -2 4
@@ -71,6 +99,6 @@
 <output id="custom-status" aria-live="polite"></output><pre id="custom-product"></pre></div>
 </section>
 </main>
-<footer><a class="logo" href="../../" aria-label="Portfolio home">np<span>.</span></a>
-<a class="repo" href="https://github.com/nandanpraveen/nandanpraveen.github.io/tree/main/tensorforge">View TensorForge on GitHub ↗</a></footer>
+<footer><a class="ft-logo" href="../../" aria-label="Nandan Praveen home">np.</a>
+<a class="repo" href="https://github.com/nandanpraveen/nandanpraveen.github.io/tree/main/tensorforge">View TensorForge on GitHub</a></footer>
 </body></html>

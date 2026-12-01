@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030712">
+<title>F1 Racing Line Optimizer · Nandan Praveen</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030712'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='17' fill='%237dd3fc'%3Enp%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700&amp;display=swap">
+<link rel="stylesheet" href="../../portfolio.css">
+<link rel="stylesheet" href="../project.css">
+<link rel="stylesheet" href="style.css">
+<script defer src="../../portfolio-nav.js"></script>
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="../../#about">about</a>
+  <a href="../../#education">education</a>
+  <a href="../../#projects">projects</a>
+  <a href="../../#experience">experience</a>
+  <a href="../../#skills">skills</a>
+  <a href="../../#resume">resume</a>
+  <a href="../../#contact">contact</a>
+</div>
+
+<nav id="nav" aria-label="Portfolio">
+  <a href="../../" aria-label="Nandan Praveen home" class="nav-logo">np<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="../../#about">about</a></li>
+    <li><a href="../../#education">education</a></li>
+    <li><a href="../../#projects">projects</a></li>
+    <li><a href="../../#experience">experience</a></li>
+    <li><a href="../../#skills">skills</a></li>
+    <li><a href="../../#resume">resume</a></li>
+    <li><a href="../../#contact">contact</a></li>
+  </ul>
+  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="nav-drawer" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<main class="container project-page">
+  <header>
+    <a class="s-eyebrow project-back" href="../../#projects">Back to projects</a>
+    <h1 class="project-title">F1 Racing Line <span class="last">Optimizer</span></h1>
+    <p>Compare the centerline with an optimized path on three Formula 1 circuits. Change grip, then replay the simulated laps.</p>
+  </header>
+<div class="demo-grid">
+    <div class="demo-stack">
+      <figure class="demo-panel">
+        <canvas id="map" width="960" height="600" role="img" aria-label="Circuit map with the centerline and optimized racing line"></canvas>
+        <figcaption class="map-key"><span class="center-key">Centerline</span><span class="optimized-key">Optimized line</span></figcaption>
+      </figure>
+      <figure class="demo-panel">
+        <canvas id="speeds" width="960" height="235" role="img" aria-label="Estimated speed in kilometers per hour by lap progress"></canvas>
+        <figcaption class="demo-note demo-caption">Estimated speed by lap distance</figcaption>
+      </figure>
+    </div>
+    <div class="demo-panel demo-stack">
+      <label>Circuit
+        <select id="circuit"><option>Monza</option><option>Silverstone</option><option>Spa</option></select>
+      </label>
+      <label>Lateral grip <span id="grip-value"></span>
+        <input id="grip" type="range" min="1.2" max="2.8" step=".1" value="1.8">
+      </label>
+      <button id="optimize" class="action" type="button">Optimize racing line</button>
+      <dl class="results">
+        <div><dt>Centerline lap</dt><dd id="base-time">—</dd></div>
+        <div><dt>Optimized lap</dt><dd id="best-time">—</dd></div>
+        <div><dt>Estimated gain</dt><dd id="gain">—</dd></div>
+      </dl>
+      <div class="demo-actions">
+        <button id="replay" type="button" disabled>Play comparison</button>
+      </div>
+      <label>Replay progress
+        <input id="progress" type="range" min="0" max="1000" value="0" disabled>
+      </label>
+      <output class="demo-status" id="status" aria-live="polite"></output>
+    </div>
+  </div>
+  <p class="demo-note demo-caption">The solver reduces curvature inside sampled track boundaries, then compares lap times using a simplified model for grip, acceleration and braking. Track geometry comes from the <a href="https://github.com/TUMFTM/racetrack-database">TUM race track database</a> and <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>. <a href="TRACK-LICENSE.txt">Data license</a> · <a href="https://www.gnu.org/licenses/gpl-3.0.html">GPL terms</a></p>
+</main>
+<footer>
+  <a class="ft-logo" href="../../" aria-label="Nandan Praveen home">np.</a>
+  <span>UGA 2029 &middot; Athens, GA</span>
+</footer>
+</body>
+</html>
