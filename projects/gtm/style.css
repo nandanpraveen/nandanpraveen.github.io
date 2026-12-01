@@ -1,8 +1,0 @@
-.slide { min-height: clamp(14rem, 40vw, 26rem); padding: clamp(1.2rem, 5vw, 3rem); display: flex; flex-direction: column; justify-content: center; background: radial-gradient(ellipse at top right, #153049, #070e1a 70%); border: 1px solid var(--border-strong); }
-.slide .s-eyebrow { color: var(--sky); }
-.slide p:last-child { max-width: 42ch; }
-.camera-view { position: relative; display: grid; place-items: center; width: 100%; aspect-ratio: 4 / 3; background: #050a14; border: 1px solid var(--border-strong); overflow: hidden; }
-.camera-view video { width: 100%; height: 100%; position: absolute; inset: 0; object-fit: cover; transform: scaleX(-1); }
-.gestures { color: var(--project-ink); font: .875rem/1.5 var(--font-mono); }
-.gestures div { display: grid; grid-template-columns: 1fr 1fr; gap: .4rem; padding: .45rem 0; border-top: 1px solid var(--border-strong); }
-.gestures dt { color: var(--fg); }
