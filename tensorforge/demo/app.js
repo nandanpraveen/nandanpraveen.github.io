@@ -11,6 +11,19 @@ function addOptions(select, options) {
   select.replaceChildren(...options.map(([value, label]) => new Option(label, value)));
 }
 
+function drawMatrix(body, matrix) {
+  const rows = matrix.map(values => {
+    const row = document.createElement("tr");
+    for (const value of values) {
+      const cell = document.createElement("td");
+      cell.textContent = String(value);
+      row.append(cell);
+    }
+    return row;
+  });
+  body.replaceChildren(...rows);
+}
+
 function drawWavefront() {
   const size = Number(arraySelect.value);
   const trace = data.traces[size];
@@ -44,14 +57,15 @@ function drawWavefront() {
     }
   }
   cells.replaceChildren(...entries);
-  for (const [id, matrix] of [["matrix-a", trace.a], ["matrix-b", trace.b], ["matrix-c", trace.output]]) {
-    find(id).textContent = formatMatrix(matrix);
-  }
 }
 
 function resetWavefront() {
-  stepSlider.max = data.traces[arraySelect.value].frames.length - 1;
+  const trace = data.traces[arraySelect.value];
+  stepSlider.max = trace.frames.length - 1;
   stepSlider.value = Math.min(2, Number(stepSlider.max));
+  drawMatrix(find("matrix-a"), trace.a);
+  drawMatrix(find("matrix-b"), trace.b);
+  drawMatrix(find("matrix-c"), trace.output);
   drawWavefront();
   drawSample();
 }

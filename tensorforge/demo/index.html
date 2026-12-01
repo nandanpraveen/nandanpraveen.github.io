@@ -12,10 +12,10 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700&amp;display=swap">
 <link rel="stylesheet" href="../../portfolio.css">
 <link rel="stylesheet" href="../../projects/project.css">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 <script defer src="../../portfolio-nav.js"></script>
 <script defer src="data.js"></script>
-<script defer src="app.js"></script>
+<script defer src="app.js?v=2"></script>
 </head>
 <body>
 <div class="nav-drawer" id="nav-drawer">
@@ -45,7 +45,6 @@
 </nav>
 <main class="container project-page tensorforge-page">
 <header class="tensorforge-intro">
-<a class="s-eyebrow project-back" href="../../#tensorforge-project">Projects / Computer Architecture</a>
 <h1 id="title" class="project-title">Tensor<wbr><span class="last">Forge</span></h1>
 <p class="intro">An INT8 neural network accelerator built in SystemVerilog.</p>
 </header>
@@ -64,9 +63,18 @@
 <div class="grid-scroll" tabindex="0" aria-label="Processing element accumulators"><div id="cells" class="cells"></div></div>
 <output id="cycle" aria-live="polite"></output>
 <div class="matrices">
-<div><h3 class="panel-heading">Activations A</h3><pre id="matrix-a"></pre></div>
-<div><h3 class="panel-heading">Weights B</h3><pre id="matrix-b"></pre></div>
-<div><h3 class="panel-heading">Final output</h3><pre id="matrix-c"></pre></div>
+<div>
+<h3 class="panel-heading" id="matrix-a-heading">Activations A</h3>
+<table class="matrix-table" aria-labelledby="matrix-a-heading"><tbody id="matrix-a"></tbody></table>
+</div>
+<div>
+<h3 class="panel-heading" id="matrix-b-heading">Weights B</h3>
+<table class="matrix-table" aria-labelledby="matrix-b-heading"><tbody id="matrix-b"></tbody></table>
+</div>
+<div>
+<h3 class="panel-heading" id="matrix-c-heading">Final output</h3>
+<table class="matrix-table" aria-labelledby="matrix-c-heading"><tbody id="matrix-c"></tbody></table>
+</div>
 </div>
 </figure>
 </section>
@@ -102,7 +110,7 @@
 <output id="custom-status" aria-live="polite"></output><pre id="custom-product" tabindex="0" aria-label="Matrix product"></pre></div>
 </section>
 </main>
-<footer><a class="ft-logo" href="../../" aria-label="Nandan Praveen home">np.</a>
+<footer><span class="ft-logo">np.</span>
 <a class="repo" href="../../projects/railbench/">Explore processor power with RailBench</a>
 <a class="repo" href="https://github.com/nandanpraveen/nandanpraveen.github.io/tree/main/tensorforge">View TensorForge on GitHub</a></footer>
 </body></html>
