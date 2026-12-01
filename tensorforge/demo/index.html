@@ -12,7 +12,7 @@
 <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700&amp;display=swap">
 <link rel="stylesheet" href="../../portfolio.css">
 <link rel="stylesheet" href="../../projects/project.css">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 <script defer src="../../portfolio-nav.js"></script>
 <script defer src="data.js"></script>
 <script defer src="app.js"></script>
@@ -44,11 +44,14 @@
   </button>
 </nav>
 <main class="container project-page tensorforge-page">
-<section class="hero" aria-labelledby="title">
-<header>
+<header class="tensorforge-intro">
 <a class="s-eyebrow project-back" href="../../#tensorforge-project">Projects / Computer Architecture</a>
-<h1 class="project-title" id="title">Tensor<span class="last">Forge</span></h1>
+<h1 id="title" class="project-title">Tensor<wbr><span class="last">Forge</span></h1>
 <p class="intro">An INT8 neural network accelerator built in SystemVerilog.</p>
+</header>
+<section class="trace-section" aria-labelledby="trace-title">
+<header>
+<h2 class="s-title" id="trace-title">Systolic <span class="it c-sky">array</span></h2>
 <p>Step through a real RTL trace. Each active cell multiplies two inputs, adds the product to its running total, and passes the inputs to its neighbors.</p>
 <div class="controls">
 <label>Array size<select id="array"></select></label>
@@ -57,7 +60,7 @@
 <div class="transport"><button id="previous" type="button">Previous</button><button id="next" type="button">Next step</button></div>
 </header>
 <figure class="trace">
-<figcaption>Systolic array <span class="key">Active MAC</span></figcaption>
+<figcaption>Accumulator values <span class="key">Active MAC</span></figcaption>
 <div class="grid-scroll" tabindex="0" aria-label="Processing element accumulators"><div id="cells" class="cells"></div></div>
 <output id="cycle" aria-live="polite"></output>
 <div class="matrices">
@@ -72,7 +75,7 @@
 <p>Compare the cycles each array takes on the same multiplication. Counts include tile setup, computation and writeback. Host transfers are excluded.</p>
 <label>Workload<select id="workload"></select></label></header>
 <div class="scroll-table" tabindex="0" aria-label="Benchmark results"><table>
-<thead><tr><th>Array</th><th>RTL cycles</th><th>Serial cycles</th><th>MACs/cycle</th><th>Utilization</th></tr></thead>
+<thead><tr><th scope="col">Array</th><th scope="col">RTL cycles</th><th scope="col">Serial cycles</th><th scope="col">MACs/<wbr>cycle</th><th scope="col">Utilization</th></tr></thead>
 <tbody id="measurements"></tbody></table></div>
 </section>
 <section class="spread" aria-labelledby="iris">
@@ -96,7 +99,7 @@
 0 4
 -3 2</textarea></label></div>
 <button id="multiply" type="button">Multiply</button>
-<output id="custom-status" aria-live="polite"></output><pre id="custom-product"></pre></div>
+<output id="custom-status" aria-live="polite"></output><pre id="custom-product" tabindex="0" aria-label="Matrix product"></pre></div>
 </section>
 </main>
 <footer><a class="ft-logo" href="../../" aria-label="Nandan Praveen home">np.</a>

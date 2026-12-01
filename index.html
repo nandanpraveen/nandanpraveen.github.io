@@ -249,25 +249,25 @@ section{padding:7rem 0}
 
       <div class="proj-cell" id="railbench-project">
         <p class="proj-org">Personal &middot; 2026</p>
-        <h3 class="proj-title">RailBench &mdash; Processor Power Integrity</h3>
-        <p class="proj-desc">I built a 3D circuit board and a transient simulator to explore what happens when four processor cores wake up. Move the same capacitor between two pads or stagger the wake-up, then see how much voltage the chip loses.</p>
-        <a href="projects/railbench/" class="proj-link" aria-label="Visit site for RailBench">Visit site</a>
+        <h3 class="proj-title">Processor Power Integrity Simulator</h3>
+        <p class="proj-desc">I modeled a circuit board in 3D to see how far the voltage at the chip drops when four cores wake up together. The simulator lets you move the same capacitor between two pads or stagger the wake-up and compare the voltage traces.</p>
+        <a href="projects/railbench/" class="proj-link" aria-label="Visit site for Processor Power Integrity Simulator">Visit site</a>
         <div class="tag-row"><span class="tag">Processor Power</span><span class="tag">PCB Layout</span><span class="tag">Circuit Simulation</span><span class="tag">Three.js</span></div>
       </div>
 
       <div class="proj-cell" id="tensorforge-project">
         <p class="proj-org">Personal &middot; 2026</p>
-        <h3 class="proj-title">TensorForge &mdash; INT8 Neural Network Accelerator</h3>
-        <p class="proj-desc">Built a configurable SystemVerilog systolic array with banked scratchpads and tiled matrix multiplication. The 8 &times; 8 array completed a 32 &times; 32 &times; 32 GEMM in 1,984 simulated cycles versus 32,768 for a serial RTL baseline. Verified quantized Iris inference and synthesized four array sizes with Yosys.</p>
-        <a href="tensorforge/demo/" class="proj-link" title="Explore the RTL demo" aria-label="Visit site for TensorForge">Visit site</a>
+        <h3 class="proj-title">INT8 Neural Network Accelerator</h3>
+        <p class="proj-desc">I built a SystemVerilog array that passes 8-bit numbers between neighboring cells to multiply matrices. Multiplying two 32 × 32 matrices took 1,984 simulated cycles on the 8 × 8 array, compared with 32,768 on my serial RTL baseline. I also ran a quantized Iris classifier and synthesized four array sizes with Yosys.</p>
+        <a href="tensorforge/demo/" class="proj-link" title="Explore the RTL demo" aria-label="Visit site for INT8 Neural Network Accelerator">Visit site</a>
         <div class="tag-row"><span class="tag">SystemVerilog</span><span class="tag">Computer Architecture</span><span class="tag">INT8 Quantization</span><span class="tag">Yosys</span></div>
       </div>
 
       <div class="proj-cell">
         <p class="proj-org">UGA Motorsports &middot; 2026</p>
-        <h3 class="proj-title">LapLab &mdash; FSAE Lap-Time Simulator</h3>
-        <p class="proj-desc">Formula SAE simulation workstation that searches racing lines and optimizes speed under vehicle and fuel constraints. Includes telemetry, synchronized ghost-lap comparisons, saved searches, and reproducible exports.</p>
-        <a href="https://laplab.129.80.213.132.sslip.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for LapLab">Visit site</a>
+        <h3 class="proj-title">Formula SAE Lap-Time Simulator</h3>
+        <p class="proj-desc">For UGA Motorsports, I built a simulator that looks for a fast line around the track under the car’s grip and fuel limits. I added telemetry and synchronized lap playback so you can see where one lap gains time. You can export a saved search and run it again.</p>
+        <a href="https://laplab.129.80.213.132.sslip.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Formula SAE Lap-Time Simulator">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">React</span><span class="tag">TypeScript</span><span class="tag">Vehicle Dynamics</span><span class="tag">Optimization</span></div>
       </div>
 
@@ -275,7 +275,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">Student project &middot; 2026</p>
         <h3 class="proj-title">ArchRide</h3>
-        <p class="proj-desc">Campus travel app for UGA students that compares walking with direct bus journeys, helps plan around classes, and maps campus parking with sourced access rules.</p>
+        <p class="proj-desc">I built this so UGA students can compare walking and taking a direct bus between classes. I added a parking map that shows which lots they can use and where the rules come from.</p>
         <a href="archride/" class="proj-link" aria-label="Visit site for ArchRide">Visit site</a>
         <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Supabase</span><span class="tag">MapLibre</span></div>
       </div>
@@ -283,7 +283,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">UGA VIPR Lab &middot; 2026&ndash;Present</p>
         <h3 class="proj-title">GTM</h3>
-        <p class="proj-desc">Native macOS app that turns webcam hand gestures into configurable keyboard, media, and presentation controls. Built with SwiftUI and Core ML at UGA’s VIPR Lab.</p>
+        <p class="proj-desc">A thumbs-up can advance a slide in the Mac app I built at UGA’s VIPR Lab. I wanted each gesture to be useful outside a presentation too, so I made it possible to map recognized gestures to keyboard shortcuts and media controls. Core ML runs the recognition on the Mac.</p>
         <a href="https://github.com/nandanpraveen/GTM" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for GTM on GitHub">Visit site</a>
         <div class="tag-row"><span class="tag">SwiftUI</span><span class="tag">Core ML</span><span class="tag">PyTorch</span><span class="tag">MediaPipe</span></div>
       </div>
@@ -291,14 +291,14 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">UGA School of Computing &middot; 2025&ndash;2026</p>
         <h3 class="proj-title">AIGRAS</h3>
-        <p class="proj-desc">AI Graduate Research Assistant app with natural language calendar creation, LLM-powered to-do management, and a productivity evaluation system that ranks tasks and rates daily output.</p>
+        <p class="proj-desc">I worked on a Flutter app where you can type something like “add a meeting on Friday” and get a calendar event from it. I wrote prompts for calendar requests and to-dos. I also built the part that ranks tasks and scores what got done each day.</p>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">LLM Prompting</span><span class="tag">Firebase</span></div>
       </div>
 
       <div class="proj-cell">
         <p class="proj-org">Linear Algebra &middot; 2026</p>
         <h3 class="proj-title">F1 Racing Line Optimizer</h3>
-        <p class="proj-desc">Program that computes the optimal racing line on an F1 track using linear algebra and multidimensional solvers. Models the track as a constrained path optimization problem and solves for the minimum-curvature line that maximizes cornering speed.</p>
+        <p class="proj-desc">I represented the track as a series of points and set limits on how far the racing line could move at each one. Then I used NumPy and SciPy to find a smoother line and estimate how much speed the car could carry through the corners.</p>
         <a href="projects/racing-line/" class="proj-link" aria-label="Visit site for F1 Racing Line Optimizer">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">Linear Algebra</span><span class="tag">NumPy</span><span class="tag">SciPy</span><span class="tag">Optimization</span></div>
       </div>
@@ -306,7 +306,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">UGAHacks XI &middot; Feb 2026</p>
         <h3 class="proj-title">Spellbound</h3>
-        <p class="proj-desc">Gamified study sessions with geofencing so users must be physically inside a designated learning zone to activate a focus session.</p>
+        <p class="proj-desc">For UGAHacks, we made a study game that checks where you are before it starts a focus session. You have to be inside the designated study area to start the timer.</p>
         <a href="https://spellboundhacks.github.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Spellbound">Visit site</a>
         <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">Geofencing</span><span class="tag">UI/UX</span></div>
       </div>
@@ -314,7 +314,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">Innovation Academy &middot; 2025&ndash;2026</p>
         <h3 class="proj-title">IA Outreach Website</h3>
-        <p class="proj-desc">Full-stack platform for a 150-member outreach org. Handles event signups, Firebase Auth with session timeout, and cloud event data via Firestore.</p>
+        <p class="proj-desc">Our outreach club had about 150 members, and I built a site where they could sign in and register for events. I used Firebase Auth for logins and session timeouts, and Firestore to keep the event information in one place.</p>
         <a href="https://iaoutreach.github.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for IA Outreach Website">Visit site</a>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Firebase Auth</span><span class="tag">Firestore</span><span class="tag">Dart</span></div>
       </div>
@@ -322,7 +322,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">DevDogs &middot; 2025&ndash;Present</p>
         <h3 class="proj-title">CS Community Forum</h3>
-        <p class="proj-desc">Profile customization and post board features for a developer community platform. Led 7 developers end-to-end with Next.js, MySQL, and Drizzle ORM.</p>
+        <p class="proj-desc">I led seven developers building the profile customization feature for the DevDogs forum. I also worked on the post board and designed how user and organization profiles would be stored in MySQL.</p>
         <a href="https://github.com/DevDogsUGA/Community-Resource-Forum" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for CS Community Forum">Visit site</a>
         <div class="tag-row"><span class="tag">Next.js</span><span class="tag">TypeScript</span><span class="tag">MySQL</span><span class="tag">Drizzle ORM</span></div>
       </div>
@@ -330,7 +330,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">Personal &middot; 2024</p>
         <h3 class="proj-title">Weather Wisp</h3>
-        <p class="proj-desc">Flutter weather app with glassmorphic design inspired by Apple's UI language. Focused on clean REST API integration and fluid animations.</p>
+        <p class="proj-desc">I built a Flutter app that pulls weather data from a REST API. I took cues from Apple’s interface for the frosted-glass cards and spent time smoothing out the app’s animations.</p>
         <a href="https://weatherwisp.github.io/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Weather Wisp">Visit site</a>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">REST APIs</span><span class="tag">UI/UX</span></div>
       </div>
@@ -338,14 +338,14 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">Personal &middot; 2024</p>
         <h3 class="proj-title">CureConnect</h3>
-        <p class="proj-desc">Offline-first Flutter app helping underserved communities find affordable home remedies by filtering available ingredients through a custom sorting algorithm.</p>
+        <p class="proj-desc">I built a Flutter app that sorts a list of home remedies by what someone already has on hand. I wrote the ingredient matching logic and made the app work offline.</p>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Offline-first</span><span class="tag">Algorithms</span></div>
       </div>
 
       <div class="proj-cell">
         <p class="proj-org">Innovation Academy &middot; 2025</p>
         <h3 class="proj-title">Fraction Dash</h3>
-        <p class="proj-desc">Educational Flutter racing game teaching 5th graders fraction addition through in-game currency earned by solving math problems, used to buy speed boosts and time freezes.</p>
+        <p class="proj-desc">We built a racing game for fifth graders learning to add fractions. Solving a problem earns currency in the game, which players can spend on a speed boost or use to freeze the timer.</p>
         <a href="https://akarshkudrimoti.github.io/fractiondash/" target="_blank" rel="noopener" class="proj-link" aria-label="Visit site for Fraction Dash">Visit site</a>
         <div class="tag-row"><span class="tag">Flutter</span><span class="tag">Dart</span><span class="tag">Animations</span><span class="tag">EdTech</span></div>
       </div>
@@ -353,7 +353,7 @@ section{padding:7rem 0}
       <div class="proj-cell">
         <p class="proj-org">Innovation Academy &middot; 2024</p>
         <h3 class="proj-title">Flappy Bird AI</h3>
-        <p class="proj-desc">Reinforcement learning agent trained with NEAT to master Flappy Bird. Focused on reward function design to reinforce good decisions and penalize bad ones.</p>
+        <p class="proj-desc">I used NEAT to evolve a neural network that could play Flappy Bird. I worked on how to score each run so stronger players would pass their settings on to the next generation. The browser demo shows that training loop on a glider course.</p>
         <a href="projects/neuroevolution/" class="proj-link" aria-label="Visit site for Flappy Bird AI">Visit site</a>
         <div class="tag-row"><span class="tag">Python</span><span class="tag">NEAT</span><span class="tag">Pygame</span><span class="tag">RL</span></div>
       </div>
