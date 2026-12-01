@@ -70,8 +70,14 @@ section{padding:7rem 0}
 .proj-org{font-family:var(--font-mono);font-size:0.6rem;letter-spacing:0.1em;color:var(--rose);text-transform:uppercase;margin-bottom:0.6rem;opacity:0.8;}
 .proj-title{font-family:var(--font-display);font-size:1.3rem;font-weight:700;color:var(--fg);margin-bottom:0.5rem;line-height:1.2}
 .proj-desc{font-size:0.87rem;color:var(--muted);line-height:1.72;margin-bottom:1rem;font-weight:300}
-.proj-link{display:inline-flex;align-items:center;min-height:2.75rem;padding:.48rem .9rem;border:1px solid rgba(125,211,252,.28);border-radius:2px;font:500 .875rem var(--font-mono);color:var(--sky);text-decoration:none;margin-bottom:.85rem;transition:background .2s,border-color .2s;}
-.proj-link:hover{background:var(--sky-dim);border-color:var(--sky)}
+.proj-link{
+  display:inline-flex;align-items:center;min-height:2rem;margin-bottom:.45rem;
+  font:400 .8125rem var(--font-mono);color:rgba(241,245,249,.68);
+  text-decoration:underline;text-decoration-color:rgba(241,245,249,.28);
+  text-decoration-thickness:1px;text-underline-offset:.25em;
+  transition:color .2s,text-decoration-color .2s;
+}
+.proj-link:is(:hover,:focus-visible){color:var(--sky);text-decoration-color:currentColor;}
 .tag-row{display:flex;flex-wrap:wrap;gap:0.35rem}
 .tag{font-family:var(--font-mono);font-size:0.6rem;padding:0.16rem 0.48rem;border:1px solid var(--border);color:rgba(241,245,249,0.32);letter-spacing:0.04em;transition:all 0.2s;}
 .tag:hover{border-color:var(--sky);color:var(--sky)}
