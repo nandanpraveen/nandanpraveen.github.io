@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#030712">
+<title>RailBench · Nandan Praveen</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23030712'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-style='italic' font-weight='900' font-size='17' fill='%237dd3fc'%3Enp%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,700;0,9..144,900;1,9..144,700;1,9..144,900&family=DM+Mono:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=cabinet-grotesk@300,400,500,700&amp;display=swap">
+<link rel="stylesheet" href="../../portfolio.css">
+<link rel="stylesheet" href="../../projects/project.css">
+<meta name="description" content="An interactive 3D processor power bench. Move a decoupling capacitor and see how a four-core wake-up affects the voltage at the chip.">
+<link rel="stylesheet" href="style.css">
+<script defer src="../../portfolio-nav.js"></script>
+<script type="module" src="bench.mjs"></script>
+</head>
+<body>
+<div class="nav-drawer" id="nav-drawer">
+  <a href="../../#about">about</a>
+  <a href="../../#education">education</a>
+  <a href="../../#projects">projects</a>
+  <a href="../../#experience">experience</a>
+  <a href="../../#skills">skills</a>
+  <a href="../../#resume">resume</a>
+  <a href="../../#contact">contact</a>
+</div>
+
+<nav id="nav" aria-label="Portfolio">
+  <a href="../../" aria-label="Nandan Praveen home" class="nav-logo">np<span>.</span></a>
+  <ul class="nav-links">
+    <li><a href="../../#about">about</a></li>
+    <li><a href="../../#education">education</a></li>
+    <li><a href="../../#projects">projects</a></li>
+    <li><a href="../../#experience">experience</a></li>
+    <li><a href="../../#skills">skills</a></li>
+    <li><a href="../../#resume">resume</a></li>
+    <li><a href="../../#contact">contact</a></li>
+  </ul>
+  <button type="button" class="nav-hamburger" id="hamburger" aria-label="Menu" aria-controls="nav-drawer" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<main class="container project-page railbench">
+  <header class="rail-intro">
+    <h1 class="project-title">Rail<span class="last">Bench</span></h1>
+    <p class="intro">What happens to the power rail when four processor cores wake up at once?</p>
+    <p>Move the decoupling capacitor on the board or stagger the core wake-up. The scope shows how both decisions change the voltage at the processor.</p>
+  </header>
+
+  <section class="rail-lab" aria-label="Interactive processor power bench">
+    <figure class="rail-board">
+      <figcaption class="rail-bar">
+        <h2>Processor board</h2>
+        <button class="rail-view" id="top-view" type="button" aria-pressed="false" hidden>Top view</button>
+      </figcaption>
+      <div class="rail-stage" id="board-stage">
+        <canvas hidden id="board" tabindex="0" aria-label="3D circuit board with four processor cores and two capacitor pads" aria-describedby="board-help"></canvas>
+        <div class="rail-fallback" id="board-fallback">
+          <p id="board-message">Loading the 3D circuit board…</p>
+          <noscript><p>Enable JavaScript to run the bench. The project write-up is available below.</p></noscript>
+        </div>
+        <div class="rail-labels" aria-hidden="true" id="board-labels" hidden>
+          <span id="label-cpu">U1 · Processor</span>
+          <span id="label-near">C1 · Near</span>
+          <span id="label-far">C2 · Far</span>
+        </div>
+      </div>
+      <p class="rail-board-help" id="board-help" hidden>Drag or use the arrow keys to rotate. Select a pad on the board or in the controls to move the capacitor.</p>
+    </figure>
+
+    <div class="rail-instruments">
+      <div class="rail-controls" id="controls">
+        <fieldset>
+          <legend>Capacitor position</legend>
+          <div class="rail-options">
+            <label><input type="radio" name="placement" value="near"><span>Near · 4 mm</span></label>
+            <label><input type="radio" name="placement" value="far" checked><span>Far · 26 mm</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Core wake-up</legend>
+          <div class="rail-options">
+            <label><input type="radio" name="wake" value="together" checked><span>All at once</span></label>
+            <label><input type="radio" name="wake" value="staggered"><span>Staggered</span></label>
+          </div>
+        </fieldset>
+        <div class="rail-run">
+          <label>Capacitance
+            <select id="capacitance">
+              <option value="47">47 nF</option>
+              <option value="100" selected>100 nF</option>
+              <option value="220">220 nF</option>
+            </select>
+          </label>
+          <button id="run" class="action" type="button">Run wake-up</button>
+        </div>
+      </div>
+
+      <figure class="rail-scope">
+        <figcaption class="rail-bar">
+          <h2>Voltage at the chip</h2>
+          <span>Simulated</span>
+        </figcaption>
+        <div class="rail-chart">
+          <canvas id="scope" role="img" aria-label="Simulated processor rail voltage against time"></canvas>
+        </div>
+        <div class="rail-chart-key" aria-hidden="true">
+          <span class="rail-current">Selected pad</span><span class="rail-compare">Other pad</span><span class="rail-limit">1.70 V limit</span>
+        </div>
+        <label class="rail-scrub">
+          <span><span id="scope-cursor-label">Scope cursor</span><span id="time"></span></span>
+          <input id="cursor" type="range" aria-labelledby="scope-cursor-label" min="-20" max="240" step="0.25" value="0">
+        </label>
+        <div class="rail-result" aria-live="polite" aria-atomic="true" id="result"></div>
+      </figure>
+    </div>
+  </section>
+
+  <article class="rail-writeup" aria-labelledby="writeup">
+    <div>
+      <h2 class="s-title" id="writeup">What changes <span class="it c-rose">when a core wakes?</span></h2>
+      <p>With <a href="../../tensorforge/demo/">TensorForge</a>, I could point to a clock cycle and show what each cell in the accelerator was doing. I wanted to take that idea a step closer to the board. What happens to the voltage at a chip when several blocks start switching in the same instant?</p>
+      <p>I kept the capacitor the same and gave it two places to sit. In the default run, moving it closer raises the lowest voltage by about 92 mV. Keeping it farther away and spreading the core starts out by 18 ns also gets the rail above the demo’s limit. Both wake-up patterns eventually draw the same current. What changed was how quickly the chip asked for it.</p>
+    </div>
+    <div>
+      <h3 class="panel-heading">What I modeled</h3>
+      <p>I treated the 1.8 V rail as a supply feeding the chip through resistance and inductance. Each core adds a 100 mA load with a 12 ns rise. The capacitor supplies part of that current locally, but its connection adds inductance. The two traces hold the wake-up pattern and capacitance fixed so you can see the effect of moving the part.</p>
+      <p>These are illustrative values for a four-core processor, and the 1.70 V line is a threshold I chose for the experiment. The model uses a lumped circuit with an estimated loop inductance. It leaves out regulator feedback and package and board resonances.</p>
+      <details>
+        <summary>Circuit values and equations</summary>
+        <dl class="rail-values">
+          <div><dt>Supply path</dt><dd>80 mΩ, 7 nH</dd></div>
+          <div><dt>Capacitor branch</dt><dd>35 mΩ, 0.55 nH + 0.22 nH per mm of modeled route</dd></div>
+          <div><dt>Load</dt><dd>80 mA idle, 480 mA with all four cores active</dd></div>
+          <div><dt>Solver</dt><dd>Kirchhoff’s current law and branch voltage equations, integrated with RK4 at 0.25 ns</dd></div>
+        </dl>
+        <p>The supply current splits between the load and the capacitor branch (<var>I</var><sub>S</sub> = <var>I</var><sub>load</sub> + <var>I</var><sub>C</sub>). Solving the two series-branch equations gives the rail voltage. Integrating <var>I</var><sub>C</sub>/<var>C</var> gives the capacitor voltage for the next time step.</p>
+        <p><a href="https://www.analog.com/media/en/training-seminars/tutorials/MT-101.pdf">Analog Devices MT-101 on decoupling</a></p>
+      </details>
+    </div>
+    <div>
+      <h3 class="panel-heading">What I’d measure on a board</h3>
+      <p>I’d use a switched load to repeat the same current pulse and probe the rail at the load pads with a short ground connection. I’d populate one capacitor footprint at a time and compare the first dip and the ringing. That would help me see how much the real layout changes the result.</p>
+    </div>
+  </article>
+</main>
+<footer>
+  <a class="ft-logo" href="../../" aria-label="Nandan Praveen home">np.</a>
+  <a class="rail-footer" href="../../#railbench-project">Back to projects</a>
+  <a class="rail-footer" href="https://github.com/nandanpraveen/nandanpraveen.github.io/tree/main/projects/railbench">View RailBench on GitHub</a>
+</footer>
+</body>
+</html>
