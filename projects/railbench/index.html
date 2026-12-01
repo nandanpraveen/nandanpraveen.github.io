@@ -122,7 +122,7 @@
   <article class="rail-writeup" aria-labelledby="writeup">
     <div>
       <h2 class="s-title" id="writeup">What changes <span class="it c-rose">when a core wakes?</span></h2>
-      <p>With <a href="../../tensorforge/demo/">TensorForge</a>, I could point to a clock cycle and show what each cell in the accelerator was doing. I wanted to take that idea a step closer to the board. What happens to the voltage at a chip when several blocks start switching in the same instant?</p>
+      <p>With the INT8 accelerator, I could point to a clock cycle and show what each cell in the accelerator was doing. I wanted to take that idea a step closer to the board. What happens to the voltage at a chip when several blocks start switching in the same instant?</p>
       <p>I kept the capacitor the same and gave it two places to sit. In the default run, moving it closer raises the lowest voltage by about 92 mV. Keeping it farther away and spreading the core starts out by 18 ns also gets the rail above the demo’s limit. Both wake-up patterns eventually draw the same current. What changed was how quickly the chip asked for it.</p>
     </div>
     <div>
@@ -149,7 +149,6 @@
 </main>
 <footer>
   <span class="ft-logo">np.</span>
-  <a class="rail-footer" href="https://github.com/nandanpraveen/nandanpraveen.github.io/tree/main/projects/railbench">View RailBench on GitHub</a>
 </footer>
 </body>
 </html>
