@@ -6,6 +6,7 @@
 }
 .railbench ::selection { background: var(--sky); color: var(--bg); }
 .railbench > .rail-intro { margin-bottom: clamp(1.5rem, 3vw, 2rem); }
+.rail-intro .project-title .last { padding-inline-end: .12em; }
 .rail-intro .intro { max-width: 60ch; font-size: clamp(1.14rem, 2.4vw, 1.4rem); line-height: 1.45; margin-bottom: .25rem; }
 .rail-lab {
   display: grid;
