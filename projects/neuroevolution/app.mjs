@@ -51,10 +51,10 @@ function steer(p, x) {
 
 function nextGeneration() {
   const ranked = [...pilots].sort((a, b) => b.distance - a.distance);
-  bestDistance = Math.max(bestDistance, ranked[0].distance);
   if (bestDistance >= courseLength) {
     pause();
     get('status').textContent = 'Course complete in generation ' + generation + '.';
+    button.textContent = 'Training complete';
     button.disabled = true;
     return;
   }
@@ -64,7 +64,7 @@ function nextGeneration() {
     if (i === 0) return pilot(champion, true);
     const parent = parents[Math.floor(random() * parents.length)];
     const weights = parent.weights.map(value => random() < .22
-      ? clamp(value + (random() - .5) * 1.3, -4, 4) : value);
+      ? clamp(value + (random() - .5) * .45, -4, 4) : value);
     return pilot(weights);
   });
   generation++;
@@ -78,11 +78,13 @@ function step() {
     if (!p.alive) continue;
     p.velocity = clamp(p.velocity * .95 + .8 * steer(p, distance - stride), -8, 8);
     p.y += p.velocity;
-    p.distance = distance;
     const allowed = halfWidth(distance) - 6;
     p.alive = Math.abs(p.y - route(distance)) <= allowed;
+    if (p.alive) p.distance = distance;
   }
-  if (distance >= courseLength || !pilots.some(p => p.alive)) nextGeneration();
+  const stillFlying = pilots.some(p => p.alive);
+  if (stillFlying) bestDistance = Math.max(bestDistance, distance);
+  if (distance >= courseLength || !stillFlying) nextGeneration();
 }
 
 function trace(offset, lead, reverse = false) {
@@ -141,7 +143,7 @@ function paint() {
   pilots.filter(p => p.alive && p.elite).forEach(drawPilot);
   get('generation').textContent = generation;
   get('alive').textContent = pilots.filter(p => p.alive).length + ' / ' + size;
-  get('best').textContent = Math.max(bestDistance, distance).toLocaleString() + ' m';
+  get('best').textContent = bestDistance.toLocaleString() + ' m';
 }
 
 function pause() {
@@ -167,7 +169,8 @@ function restart() {
   seed = 92853;
   generation = 1;
   distance = bestDistance = 0;
-  pilots = Array.from({ length: size }, () => pilot(Array.from({ length: weightCount }, () => (random() - .5) * 3)));
+  // Start with small weights so the initial pilots have modest steering responses.
+  pilots = Array.from({ length: size }, () => pilot(Array.from({ length: weightCount }, () => (random() - .5) * .3)));
   button.textContent = 'Start training';
   button.disabled = false;
   get('status').textContent = 'Ready to train.';
